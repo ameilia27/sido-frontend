@@ -1,6 +1,50 @@
+
+import { useEffect, useState } from 'react'
+import { getPublicAnggota } from '../api/api'
 import './tentang.css'
 
 function Tentang() {
+  const [anggota, setAnggota] = useState([])
+  const [loadingAnggota, setLoadingAnggota] = useState(true)
+
+  // ========================================
+  // MENGAMBIL DATA ANGGOTA DARI BACKEND
+  // ========================================
+  useEffect(() => {
+    const fetchAnggota = async () => {
+      try {
+        const response = await getPublicAnggota()
+
+        // Menyesuaikan beberapa kemungkinan bentuk response API
+        let data = []
+
+        if (Array.isArray(response)) {
+          data = response
+        } else if (Array.isArray(response?.anggota)) {
+          data = response.anggota
+        } else if (Array.isArray(response?.data)) {
+          data = response.data
+        } else if (Array.isArray(response?.data?.anggota)) {
+          data = response.data.anggota
+        }
+
+        // Hanya menampilkan anggota yang bersifat publik
+        const anggotaPublik = data.filter(
+          (item) => item.is_public !== false
+        )
+
+        setAnggota(anggotaPublik.slice(0, 4))
+      } catch (error) {
+        console.error('Gagal mengambil data anggota:', error)
+        setAnggota([])
+      } finally {
+        setLoadingAnggota(false)
+      }
+    }
+
+    fetchAnggota()
+  }, [])
+
   return (
     <main className="tentang-page">
 
@@ -157,7 +201,7 @@ function Tentang() {
               </div>
 
               <img
-                src="/images/sejarah1.jpg"
+                src="/images/20.jpg"
                 alt="Awal berdiri organisasi"
               />
 
@@ -175,7 +219,7 @@ function Tentang() {
               </div>
 
               <img
-                src="/images/sejarah2.jpg"
+                src="/images/21.jpg"
                 alt="Pengembangan organisasi"
               />
 
@@ -193,7 +237,7 @@ function Tentang() {
               </div>
 
               <img
-                src="/images/sejarah3.jpg"
+                src="/images/22.jpg"
                 alt="Kolaborasi organisasi"
               />
 
@@ -211,7 +255,7 @@ function Tentang() {
               </div>
 
               <img
-                src="/images/sejarah4.jpg"
+                src="/images/23.jpg"
                 alt="Perjalanan organisasi"
               />
 
@@ -247,48 +291,44 @@ function Tentang() {
 
           <div className="struktur-members">
 
-            <div className="struktur-card">
-              <img
-                src="/images/anggota1.jpg"
-                alt="Andi Pratama"
-              />
+            {loadingAnggota ? (
+              <p>Memuat data anggota...</p>
+            ) : anggota.length > 0 ? (
 
-              <strong>Andi Pratama</strong>
-              <span>Ketua</span>
-            </div>
+              anggota.map((item, index) => {
+                const nama = item.nama_lengkap || item.nama || 'Nama Anggota'
+                const foto = item.foto_url || item.foto || '/images/anggota1.jpg'
+                const jabatan = item.jabatan || 'Anggota'
+                const divisi = item.divisi || ''
 
+                return (
+                  <div
+                    className="struktur-card"
+                    key={item.id || item.anggota_id || index}
+                  >
+                    <img
+                      src={foto}
+                      alt={nama}
+                      onError={(e) => {
+                        e.target.onerror = null
+                        e.target.src = '/images/anggota1.jpg'
+                      }}
+                    />
 
-            <div className="struktur-card">
-              <img
-                src="/images/anggota2.jpg"
-                alt="Nabila Putri"
-              />
+                    <strong>{nama}</strong>
 
-              <strong>Nabila Putri</strong>
-              <span>Wakil Ketua</span>
-            </div>
+                    <span>{jabatan}</span>
 
+                    {divisi && (
+                      <span>{divisi}</span>
+                    )}
+                  </div>
+                )
+              })
 
-            <div className="struktur-card">
-              <img
-                src="/images/anggota3.jpg"
-                alt="Rizky Maulana"
-              />
-
-              <strong>Rizky Maulana</strong>
-              <span>Sekretaris</span>
-            </div>
-
-
-            <div className="struktur-card">
-              <img
-                src="/images/anggota4.jpg"
-                alt="Salsabila Aini"
-              />
-
-              <strong>Salsabila Aini</strong>
-              <span>Bendahara</span>
-            </div>
+            ) : (
+              <p>Belum ada anggota yang ditampilkan.</p>
+            )}
 
           </div>
 

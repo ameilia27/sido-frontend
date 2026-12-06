@@ -1,80 +1,75 @@
+
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './Anggota.css'
+import { getPublicAnggota } from '../api/api'
 
 function Anggota() {
+  const navigate = useNavigate()
 
-  const members = [
-    {
-      image: '/images/anggota1.jpg',
-      name: 'Andi Pratama',
-      role: 'Ketua',
-      division: 'Divisi Umum',
-      year: 'Angkatan 2022',
-      status: 'Aktif'
-    },
-    {
-      image: '/images/anggota2.jpg',
-      name: 'Nabila Putri',
-      role: 'Wakil Ketua',
-      division: 'Divisi Umum',
-      year: 'Angkatan 2022',
-      status: 'Aktif'
-    },
-    {
-      image: '/images/anggota3.jpg',
-      name: 'Rizky Maulana',
-      role: 'Sekretaris',
-      division: 'Divisi Humas',
-      year: 'Angkatan 2023',
-      status: 'Aktif'
-    },
-    {
-      image: '/images/anggota4.jpg',
-      name: 'Salsabila Aini',
-      role: 'Bendahara',
-      division: 'Divisi Keuangan',
-      year: 'Angkatan 2023',
-      status: 'Aktif'
-    },
-    {
-      image: '/images/anggota5.jpg',
-      name: 'Dimas Saputra',
-      role: 'Anggota',
-      division: 'Divisi Acara',
-      year: 'Angkatan 2024',
-      status: 'Aktif'
-    },
-    {
-      image: '/images/anggota6.jpg',
-      name: 'Aulia Rahma',
-      role: 'Anggota',
-      division: 'Divisi Media Kreatif',
-      year: 'Angkatan 2024',
-      status: 'Aktif'
-    },
-    {
-      image: '/images/anggota1.jpg',
-      name: 'Farel Ramadhan',
-      role: 'Anggota',
-      division: 'Divisi PSD',
-      year: 'Angkatan 2024',
-      status: 'Nonaktif'
-    },
-    {
-      image: '/images/anggota2.jpg',
-      name: 'Dewi Anggaraini',
-      role: 'Anggota',
-      division: 'Divisi PSD',
-      year: 'Angkatan 2026',
-      status: 'Nonaktif'
+  const [members, setMembers] = useState([])
+  const [search, setSearch] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  // ========================================
+  // AMBIL DATA ANGGOTA DARI BACKEND PUBLIK
+  // ========================================
+
+  useEffect(() => {
+    const fetchMembers = async () => {
+      try {
+        setLoading(true)
+        setError('')
+
+        const data = await getPublicAnggota()
+
+        const memberData = Array.isArray(data)
+          ? data
+          : data.anggota || data.data || []
+
+        setMembers(memberData)
+      } catch (err) {
+        setError(err.message || 'Gagal mengambil data anggota')
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    fetchMembers()
+  }, [])
+
+  // ========================================
+  // FILTER PENCARIAN ANGGOTA
+  // ========================================
+
+  const filteredMembers = members.filter((member) => {
+    const nama = member.nama_lengkap || member.nama || member.name || ''
+
+    return nama.toLowerCase().includes(search.toLowerCase())
+  })
+
+  // ========================================
+  // BUKA PROFIL ANGGOTA
+  // ========================================
+
+  const bukaProfil = (member) => {
+    if (!member.id) {
+      alert('ID anggota tidak ditemukan.')
+      return
+    }
+
+    navigate(`/anggota/${member.id}`)
+  }
+
+  // ========================================
+  // TAMPILAN
+  // ========================================
 
   return (
     <main className="anggota-page">
 
-      {/* =========================================
-          HERO
-      ========================================= */}
+      {/* HERO */}
 
       <section className="anggota-hero">
 
@@ -117,10 +112,7 @@ function Anggota() {
 
       </section>
 
-
-      {/* =========================================
-          SEARCH
-      ========================================= */}
+      {/* SEARCH */}
 
       <section className="anggota-search-section">
 
@@ -135,11 +127,16 @@ function Anggota() {
             <input
               type="text"
               placeholder="Cari nama anggota organisasi..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
             />
 
           </div>
 
-          <button className="anggota-search-button">
+          <button
+            className="anggota-search-button"
+            onClick={() => setSearch(search.trim())}
+          >
             CARI ANGGOTA
             <span>→</span>
           </button>
@@ -148,116 +145,179 @@ function Anggota() {
 
       </section>
 
-
-      {/* =========================================
-          MEMBER LIST
-      ========================================= */}
+      {/* MEMBER LIST */}
 
       <section className="anggota-list-section">
 
         <div className="anggota-list-container">
 
-          <div className="anggota-grid">
+          {/* LOADING */}
 
-            {members.map((member, index) => (
+          {loading && (
+            <p className="anggota-message">
+              Memuat data anggota...
+            </p>
+          )}
 
-              <div
-                className="anggota-card"
-                key={index}
-              >
+          {/* ERROR */}
 
-                {/* FOTO */}
+          {!loading && error && (
+            <p className="anggota-message">
+              {error}
+            </p>
+          )}
 
-                <div className="anggota-card-image">
+          {/* DATA ANGGOTA */}
 
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                  />
+          {!loading && !error && (
 
-                </div>
+            <div className="anggota-grid">
 
+              {filteredMembers.map((member, index) => {
 
-                {/* DETAIL */}
+                const nama =
+                  member.nama_lengkap ||
+                  member.nama ||
+                  member.name ||
+                  'Nama Anggota'
 
-                <div className="anggota-card-content">
+                const foto =
+                  member.foto_url ||
+                  member.foto ||
+                  member.image ||
+                  `/images/anggota${(index % 6) + 1}.jpg`
 
-                  <h3>
-                    {member.name}
-                  </h3>
+                const jabatan =
+                  member.jabatan ||
+                  member.role ||
+                  'Anggota'
 
-                  <p className="anggota-role">
-                    {member.role}
-                  </p>
+                const divisi =
+                  member.divisi ||
+                  member.division ||
+                  'Divisi Umum'
 
+                const angkatan =
+                  member.angkatan ||
+                  member.year ||
+                  ''
 
-                  <div className="anggota-detail">
+                const status =
+                  member.status ||
+                  'Aktif'
 
-                    <span>
-                      ♧
-                    </span>
-
-                    <p>
-                      {member.division}
-                    </p>
-
-                  </div>
-
-
-                  <div className="anggota-detail">
-
-                    <span>
-                      ▣
-                    </span>
-
-                    <p>
-                      {member.year}
-                    </p>
-
-                  </div>
-
+                return (
 
                   <div
-                    className={
-                      member.status === 'Aktif'
-                        ? 'anggota-status aktif'
-                        : 'anggota-status nonaktif'
-                    }
+                    className="anggota-card"
+                    key={member.id || index}
                   >
 
-                    <span>●</span>
+                    {/* FOTO */}
 
-                    {member.status}
+                    <div className="anggota-card-image">
+
+                      <img
+                        src={foto}
+                        alt={nama}
+                      />
+
+                    </div>
+
+                    {/* DETAIL */}
+
+                    <div className="anggota-card-content">
+
+                      <h3>
+                        {nama}
+                      </h3>
+
+                      <p className="anggota-role">
+                        {jabatan}
+                      </p>
+
+                      <div className="anggota-detail">
+
+                        <span>
+                          ♧
+                        </span>
+
+                        <p>
+                          {divisi}
+                        </p>
+
+                      </div>
+
+                      <div className="anggota-detail">
+
+                        <span>
+                          ▣
+                        </span>
+
+                        <p>
+                          {angkatan}
+                        </p>
+
+                      </div>
+
+                      <div
+                        className={
+                          status === 'Aktif'
+                            ? 'anggota-status aktif'
+                            : 'anggota-status nonaktif'
+                        }
+                      >
+
+                        <span>●</span>
+
+                        {status}
+
+                      </div>
+
+                      {/* TOMBOL LIHAT PROFIL */}
+
+                      <button
+                        className="anggota-profile-button"
+                        onClick={() => bukaProfil(member)}
+                      >
+
+                        Lihat Profil
+
+                        <span>
+                          →
+                        </span>
+
+                      </button>
+
+                    </div>
 
                   </div>
 
+                )
 
-                  <button className="anggota-profile-button">
+              })}
 
-                    Lihat Profil
+            </div>
 
-                    <span>
-                      →
-                    </span>
+          )}
 
-                  </button>
+          {/* DATA KOSONG */}
 
-                </div>
+          {!loading && !error && filteredMembers.length === 0 && (
 
-              </div>
+            <p className="anggota-message">
+              {search
+                ? 'Anggota yang kamu cari tidak ditemukan.'
+                : 'Belum ada data anggota.'}
+            </p>
 
-            ))}
-
-          </div>
+          )}
 
         </div>
 
       </section>
 
-
-      {/* =========================================
-          BOTTOM DECORATION
-      ========================================= */}
+      {/* BOTTOM DECORATION */}
 
       <section className="anggota-bottom-image">
 

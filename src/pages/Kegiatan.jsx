@@ -1,381 +1,405 @@
-import './Kegiatan.css'
+
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getKegiatan } from '../api/api'
+import './KegiatanList.css'
 
 function Kegiatan() {
-  const kegiatanLainnya = [
-    {
-      image: '/images/kegiatan2.jpg',
-      date: '08 Jun 2026',
-      location: 'Aula Kampus',
-      status: 'Selesai',
-      title: 'Pelatihan Public Speaking',
-      description: 'Melatih kemampuan komunikasi dan kepercayaan diri mahasiswa.'
-    },
-    {
-      image: '/images/kegiatan2.jpg',
-      date: '10 Mei 2026',
-      location: 'Ruang Rapat Kampus',
-      status: 'Berlangsung',
-      title: 'Rapat Koordinasi',
-      description: 'Membahas program kerja dan evaluasi kegiatan organisasi.'
-    },
-    {
-      image: '/images/kegiatan3.jpg',
-      date: '26 Apr 2026',
-      location: 'Panti Asuhan Harapan',
-      status: 'Selesai',
-      title: 'Bakti Sosial',
-      description: 'Berbagi dengan sesama sebagai bentuk kepedulian sosial.'
+  const [kegiatan, setKegiatan] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [keyword, setKeyword] = useState('')
+  const [filterStatus, setFilterStatus] = useState('Semua')
+  const [halaman, setHalaman] = useState(1)
+
+  const jumlahPerHalaman = 6
+
+  useEffect(() => {
+    async function loadKegiatan() {
+      try {
+        setLoading(true)
+        setError('')
+
+        const data = await getKegiatan()
+        const dataArray = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.data)
+            ? data.data
+            : []
+
+        const hasil = dataArray.map((item) => ({
+          ...item,
+          id: item.id,
+          title: item.nama || item.title || item.judul || 'Kegiatan SATUASA',
+          description: item.deskripsi || item.description || '',
+          date: item.tanggal || item.date || '',
+          location: item.lokasi || item.location || 'Lokasi belum ditentukan',
+          status: item.status || 'Mendatang',
+          category: item.kategori || item.category || 'Organisasi',
+          image: item.foto || item.foto_url || item.image || '/images/kegiatan1.jpg'
+        }))
+
+        setKegiatan(hasil)
+      } catch (err) {
+        console.error('Gagal mengambil kegiatan:', err)
+        setError('Data kegiatan belum dapat dimuat. Silakan coba lagi.')
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    loadKegiatan()
+  }, [])
+
+  function formatTanggal(tanggal) {
+    if (!tanggal) return 'Tanggal belum ditentukan'
+
+    const date = new Date(`${String(tanggal).slice(0, 10)}T00:00:00`)
+
+    if (Number.isNaN(date.getTime())) {
+      return tanggal
+    }
+
+    return date.toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    })
+  }
+
+  function normalisasiStatus(status) {
+    const value = String(status || '').toLowerCase()
+
+    if (value.includes('selesai')) return 'Selesai'
+    if (value.includes('berlangsung')) return 'Berlangsung'
+
+    return 'Mendatang'
+  }
+
+  const kegiatanFilter = kegiatan.filter((item) => {
+    const status = normalisasiStatus(item.status)
+
+    const cocokStatus =
+      filterStatus === 'Semua' || status === filterStatus
+
+    const text = (
+      item.title +
+      ' ' +
+      item.description +
+      ' ' +
+      item.location +
+      ' ' +
+      item.category
+    ).toLowerCase()
+
+    const cocokKeyword = text.includes(keyword.toLowerCase())
+
+    return cocokStatus && cocokKeyword
+  })
+
+  const totalHalaman = Math.ceil(
+    kegiatanFilter.length / jumlahPerHalaman
+  )
+
+  const kegiatanTampil = kegiatanFilter.slice(
+    (halaman - 1) * jumlahPerHalaman,
+    halaman * jumlahPerHalaman
+  )
+
+  function ubahFilter(status) {
+    setFilterStatus(status)
+    setHalaman(1)
+  }
+
+  function ubahKeyword(value) {
+    setKeyword(value)
+    setHalaman(1)
+  }
 
   return (
-    <main className="kegiatan-page">
+    <main className="kegiatan-list-page">
 
-      {/* =========================================
-          HEADER / DETAIL KEGIATAN
-      ========================================= */}
-      <section className="kegiatan-detail-hero">
+      {/* ================= HERO ================= */}
+      <section className="kegiatan-list-hero">
+        <div className="kegiatan-list-hero-content">
 
-        <div className="kegiatan-detail-container">
-
-          {/* BREADCRUMB */}
-          <div className="kegiatan-breadcrumb">
+          <div className="kegiatan-list-breadcrumb">
             <Link to="/">Beranda</Link>
             <span>/</span>
-            <Link to="/kegiatan">Kegiatan</Link>
-            <span>/</span>
-            <strong>Workshop Kepemimpinan</strong>
-
-            <Link to="/kegiatan" className="back-kegiatan">
-              ← &nbsp; Kembali ke Kegiatan
-            </Link>
+            <span>Kegiatan</span>
           </div>
 
-          {/* JUDUL */}
-          <div className="kegiatan-title-area">
+          <h1>
+            AKSI NYATA.
+            <br />
+            <span>CERITA BERMAKNA.</span>
+          </h1>
 
-            <div className="kegiatan-label-row">
-              <span className="kegiatan-label">
-                DOKUMENTASI KEGIATAN
-              </span>
-
-              <span className="status-badge">
-                ◉ &nbsp; Selesai
-              </span>
-            </div>
-
-            <h1>Workshop Kepemimpinan</h1>
-
-            <p>
-              Meningkatkan jiwa kepemimpinan mahasiswa untuk menjadi agen perubahan.
-            </p>
-
-          </div>
-
-          {/* FOTO UTAMA */}
-          <div className="kegiatan-main-image">
-            <img
-              src="/images/kegiatan1.jpg"
-              alt="Workshop Kepemimpinan"
-            />
-          </div>
-
-          {/* CAPTION */}
-          <div className="kegiatan-image-info">
-            <span>
-              Dokumentasi Workshop Kepemimpinan
-            </span>
-
-            <span>
-              12 Apr 2026 &nbsp; • &nbsp; Aula Kampus
-            </span>
-          </div>
+          <p>
+            Jelajahi berbagai kegiatan, kolaborasi, dan kontribusi
+            yang telah kami lakukan.
+          </p>
 
         </div>
 
+        <div className="kegiatan-list-hero-image">
+          <img
+            src="/images/kegiatan1.jpg"
+            alt="Kegiatan organisasi SATUASA"
+            onError={(e) => {
+              e.currentTarget.src = '/images/bgawal.jpg'
+            }}
+          />
+        </div>
       </section>
 
 
-      {/* =========================================
-          TENTANG KEGIATAN
-      ========================================= */}
-      <section className="tentang-kegiatan-section">
+      {/* ================= DAFTAR KEGIATAN ================= */}
+      <section
+        className="kegiatan-list-section"
+        id="daftar-kegiatan"
+      >
+        <div className="kegiatan-list-container">
 
-        <div className="tentang-kegiatan-container">
+          {/* SEARCH DAN FILTER */}
+          <div className="kegiatan-list-tools">
 
-          {/* KONTEN KIRI */}
-          <div className="tentang-kegiatan-content">
+            <div className="kegiatan-list-search">
+              <span>⌕</span>
 
-            <h2>Tentang kegiatan</h2>
+              <input
+                type="text"
+                placeholder="Cari nama kegiatan..."
+                value={keyword}
+                onChange={(e) => ubahKeyword(e.target.value)}
+              />
 
-            <p>
-              Kepemimpinan dimulai dari kemauan untuk belajar, mengambil peran,
-              dan peduli pada lingkungan sekitar. Workshop kepemimpinan menjadi
-              ruang pengembangan diri bagi mahasiswa untuk membangun sikap
-              tersebut dalam kehidupan kampus dan organisasi.
-            </p>
+              {keyword && (
+                <button
+                  type="button"
+                  onClick={() => ubahKeyword('')}
+                  aria-label="Hapus pencarian"
+                >
+                  ×
+                </button>
+              )}
+            </div>
 
-            <p>
-              Semangatnya adalah menumbuhkan pemimpin yang mampu mendengarkan,
-              bekerja bersama, dan membawa perubahan positif—dimulai dari
-              langkah sederhana di komunitasnya.
-            </p>
+            <div className="kegiatan-list-filters">
+              {[
+                { label: 'Semua Kegiatan', value: 'Semua', icon: '▦' },
+                { label: 'Mendatang', value: 'Mendatang', icon: '▦' },
+                { label: 'Berlangsung', value: 'Berlangsung', icon: '▷' },
+                { label: 'Selesai', value: 'Selesai', icon: '✓' }
+              ].map((filter) => (
+                <button
+                  key={filter.value}
+                  type="button"
+                  className={
+                    filterStatus === filter.value ? 'active' : ''
+                  }
+                  onClick={() => ubahFilter(filter.value)}
+                >
+                  <span>{filter.icon}</span>
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+
+          </div>
 
 
-            {/* MATERI */}
-            <h2 className="materi-title">
-              Pokok materi kepemimpinan
+          {/* JUDUL DAFTAR */}
+          <div className="kegiatan-list-heading">
+            <h2>
+              DAFTAR <span>KEGIATAN</span>
             </h2>
 
-            <div className="materi-list">
-
-              <div className="materi-item">
-                <div className="materi-icon">
-                  ◉
-                </div>
-
-                <div>
-                  <h3>
-                    Mengenali diri dan peran pemimpin
-                  </h3>
-
-                  <p>
-                    Memahami potensi diri, nilai pribadi, serta tanggung jawab
-                    dalam menjadi teladan bagi orang lain.
-                  </p>
-                </div>
-              </div>
-
-
-              <div className="materi-item">
-                <div className="materi-icon">
-                  ▱
-                </div>
-
-                <div>
-                  <h3>
-                    Komunikasi dan kerja sama tim
-                  </h3>
-
-                  <p>
-                    Membangun kebiasaan mendengarkan, menyampaikan gagasan
-                    dengan jelas, dan menghargai sudut pandang yang berbeda.
-                  </p>
-                </div>
-              </div>
-
-
-              <div className="materi-item">
-                <div className="materi-icon">
-                  ⚐
-                </div>
-
-                <div>
-                  <h3>
-                    Inisiatif untuk perubahan positif
-                  </h3>
-
-                  <p>
-                    Menumbuhkan keberanian mengambil keputusan dan mengubah
-                    kepedulian menjadi langkah nyata yang bermanfaat.
-                  </p>
-                </div>
-              </div>
-
+            <div className="kegiatan-list-total">
+              <span className="kegiatan-list-total-line" />
+              Menampilkan {kegiatanTampil.length} dari {kegiatanFilter.length} kegiatan
             </div>
-
           </div>
 
 
-          {/* SIDEBAR */}
-          <aside className="kegiatan-sidebar">
-
-            <div className="informasi-card">
-
-              <h3>
-                Informasi kegiatan
-              </h3>
-
-              <div className="informasi-item">
-                <span className="informasi-icon">▣</span>
-
-                <div>
-                  <small>
-                    Tanggal kegiatan
-                  </small>
-
-                  <strong>
-                    12 Apr 2026
-                  </strong>
-                </div>
-              </div>
-
-
-              <div className="informasi-item">
-                <span className="informasi-icon">⌖</span>
-
-                <div>
-                  <small>
-                    Lokasi
-                  </small>
-
-                  <strong>
-                    Aula Kampus
-                  </strong>
-                </div>
-              </div>
-
-
-              <div className="informasi-status">
-
-                <span>
-                  Status kegiatan
-                </span>
-
-                <span className="status-badge">
-                  ◉ &nbsp; Selesai
-                </span>
-
-              </div>
-
+          {/* LOADING */}
+          {loading && (
+            <div className="kegiatan-list-message">
+              <div className="kegiatan-list-loader" />
+              <p>Memuat kegiatan SATUASA...</p>
             </div>
+          )}
 
 
-            <div className="selesai-card">
+          {/* ERROR */}
+          {!loading && error && (
+            <div className="kegiatan-list-message">
+              <h3>Belum dapat menampilkan kegiatan</h3>
+              <p>{error}</p>
 
-              <h3>
-                ▤ &nbsp; Kegiatan telah selesai
-              </h3>
-
-              <p>
-                Halaman ini merupakan dokumentasi kegiatan.
-                Pendaftaran untuk kegiatan ini sudah ditutup.
-              </p>
-
-              <Link to="/kegiatan">
-                Jelajahi kegiatan lainnya &nbsp; →
-              </Link>
-
-            </div>
-
-          </aside>
-
-        </div>
-
-      </section>
-
-
-      {/* =========================================
-          KEGIATAN LAINNYA
-      ========================================= */}
-      <section className="kegiatan-lainnya-section">
-
-        <div className="kegiatan-lainnya-container">
-
-          <div className="kegiatan-lainnya-header">
-
-            <div>
-              <h2>
-                KEGIATAN <span>LAINNYA</span>
-              </h2>
-
-              <p>
-                Cerita lain tentang belajar, berkolaborasi, dan berbagi bersama SATUASA.
-              </p>
-            </div>
-
-            <Link to="/kegiatan">
-              Lihat Semua Kegiatan &nbsp; →
-            </Link>
-
-          </div>
-
-
-          <div className="kegiatan-lainnya-grid">
-
-            {kegiatanLainnya.map((item, index) => (
-
-              <div
-                className="kegiatan-lainnya-card"
-                key={index}
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
               >
-
-                <div className="lainnya-image">
-
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                  />
-
-                  <span className="lainnya-status">
-                    ◉ &nbsp; {item.status}
-                  </span>
-
-                </div>
+                Coba Lagi
+              </button>
+            </div>
+          )}
 
 
-                <div className="lainnya-content">
+          {/* CARD KEGIATAN */}
+          {!loading && !error && kegiatanTampil.length > 0 && (
+            <div className="kegiatan-list-grid">
+              {kegiatanTampil.map((item) => {
+                const status = normalisasiStatus(item.status)
 
-                  <div className="lainnya-meta">
-                    <span>▣ {item.date}</span>
-                    <span>⌖ {item.location}</span>
-                  </div>
+                return (
+                  <article
+                    className="kegiatan-list-card"
+                    key={item.id}
+                  >
 
-                  <h3>
-                    {item.title}
-                  </h3>
+                    <Link
+                      to={`/kegiatan/${item.id}`}
+                      className="kegiatan-list-card-image"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null
+                          e.currentTarget.src = '/images/kegiatan1.jpg'
+                        }}
+                      />
 
-                  <p>
-                    {item.description}
-                  </p>
+                      <span
+                        className={`kegiatan-list-status status-${status.toLowerCase()}`}
+                      >
+                        <span className="kegiatan-list-status-icon">
+                          {status === 'Selesai'
+                            ? '✓'
+                            : status === 'Berlangsung'
+                              ? '▷'
+                              : '▦'}
+                        </span>
+                        {status}
+                      </span>
+                    </Link>
 
-                  <Link to="/kegiatan">
-                    Lihat Detail &nbsp; →
-                  </Link>
 
-                </div>
+                    <div className="kegiatan-list-card-content">
 
-              </div>
+                      <div className="kegiatan-list-card-meta">
+                        <span>
+                          <span className="meta-icon">▦</span>
+                          {formatTanggal(item.date)}
+                        </span>
 
-            ))}
+                        <span>
+                          <span className="meta-icon">⌖</span>
+                          {item.location}
+                        </span>
+                      </div>
 
-          </div>
+                      <h3>
+                        <Link to={`/kegiatan/${item.id}`}>
+                          {item.title}
+                        </Link>
+                      </h3>
+
+                      <div className="kegiatan-list-card-bottom">
+                        <p>{item.description}</p>
+
+                        <Link
+                          to={`/kegiatan/${item.id}`}
+                          className="kegiatan-list-detail-link"
+                        >
+                          Lihat Detail <span>›</span>
+                        </Link>
+                      </div>
+
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+
+
+          {/* EMPTY */}
+          {!loading && !error && kegiatanTampil.length === 0 && (
+            <div className="kegiatan-list-message">
+              <h3>Kegiatan tidak ditemukan</h3>
+              <p>
+                Coba gunakan kata pencarian lain atau ubah filter status.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setKeyword('')
+                  setFilterStatus('Semua')
+                  setHalaman(1)
+                }}
+              >
+                Reset Pencarian
+              </button>
+            </div>
+          )}
+
+
+          {/* PAGINATION */}
+          {!loading && !error && totalHalaman > 1 && (
+            <div className="kegiatan-list-pagination">
+
+              <button
+                type="button"
+                disabled={halaman === 1}
+                onClick={() => setHalaman(halaman - 1)}
+                aria-label="Halaman sebelumnya"
+              >
+                ‹
+              </button>
+
+              {Array.from(
+                { length: totalHalaman },
+                (_, index) => index + 1
+              ).map((nomor) => (
+                <button
+                  type="button"
+                  key={nomor}
+                  className={halaman === nomor ? 'active' : ''}
+                  onClick={() => setHalaman(nomor)}
+                >
+                  {nomor}
+                </button>
+              ))}
+
+              <button
+                type="button"
+                disabled={halaman === totalHalaman}
+                onClick={() => setHalaman(halaman + 1)}
+                aria-label="Halaman selanjutnya"
+              >
+                ›
+              </button>
+
+            </div>
+          )}
 
         </div>
-
       </section>
 
 
-      {/* =========================================
-          CTA
-      ========================================= */}
-      <section className="kegiatan-cta">
-
-        <div className="kegiatan-cta-container">
-
+      {/* ================= CTA ================= */}
+      <section className="kegiatan-list-cta">
+        <div className="kegiatan-list-cta-container">
           <h2>
             SETIAP KEGIATAN
             <br />
-            ADALAH LANGKAH MENUJU
-            <span> PERUBAHAN.</span>
+            ADALAH LANGKAH MENUJU PERUBAHAN.
           </h2>
-
-          <div className="kegiatan-cta-right">
-
-            <p>
-              Ikuti terus kegiatan kami dan jadi bagian dari perjalanan
-              untuk menciptakan dampak yang lebih besar.
-            </p>
-
-            <Link to="/kegiatan">
-              Lihat Kegiatan Lainnya &nbsp; →
-            </Link>
-
-          </div>
-
         </div>
-
       </section>
 
     </main>

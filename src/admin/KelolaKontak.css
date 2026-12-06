@@ -1,0 +1,869 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;600;700;800&display=swap');
+
+.kontak-admin-layout,
+.kontak-admin-layout * {
+  box-sizing: border-box;
+}
+
+.kontak-admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #eef7ff;
+  color: #10265f;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* SIDEBAR */
+.kontak-sidebar {
+  width: 246px;
+  min-width: 246px;
+  min-height: 100vh;
+  background: #354fa9;
+  color: white;
+}
+
+.kontak-brand {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 34px;
+}
+
+.kontak-logo {
+  width: 28px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  color: #0878e8;
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  clip-path: polygon(0 100%, 0 0, 100% 0, 100% 100%);
+}
+
+.kontak-brand-text h2 {
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.kontak-brand-text span {
+  display: block;
+  color: #dce6ff;
+  font-size: 5.5px;
+  white-space: nowrap;
+}
+
+.kontak-sidebar-menu {
+  margin-top: 11px;
+  padding: 0 5px;
+}
+
+.kontak-nav-link {
+  height: 54px;
+  padding: 0 21px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 3px;
+  border-radius: 5px;
+  color: #f4f6ff;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.kontak-nav-link:hover {
+  background: rgba(10, 32, 91, .4);
+  color: white;
+}
+
+.kontak-nav-link.active {
+  background: #0d245f;
+  color: white;
+  position: relative;
+}
+
+.kontak-nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: #0878d9;
+  border-radius: 0 4px 4px 0;
+}
+
+.kontak-nav-icon {
+  width: 25px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* MAIN */
+.kontak-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOPBAR */
+.kontak-topbar {
+  height: 73px;
+  min-height: 73px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  border-bottom: 1px solid #e5edff;
+}
+
+.kontak-top-search {
+  width: min(485px, 55%);
+  height: 43px;
+  background: #eff7ff;
+  border: 1px solid #e0edff;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 13px;
+}
+
+.kontak-top-search span {
+  font-size: 24px;
+  color: #10265f;
+}
+
+.kontak-top-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: #10265f;
+}
+
+.kontak-top-search input::placeholder {
+  color: #10265f;
+}
+
+.kontak-admin-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kontak-bell {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #10265f;
+  font-size: 26px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.kontak-bell i {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 8px;
+  height: 8px;
+  background: #0878d9;
+  border-radius: 50%;
+}
+
+.kontak-admin-info img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.kontak-admin-name strong {
+  display: block;
+  color: #10265f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kontak-admin-name span {
+  display: inline-block;
+  background: #0065a9;
+  color: white;
+  border-radius: 15px;
+  padding: 2px 12px;
+  margin-top: 2px;
+  font-size: 9px;
+}
+
+.kontak-profile-arrow {
+  background: transparent;
+  border: none;
+  color: #10265f;
+  font-size: 21px;
+  margin-left: 30px;
+  cursor: pointer;
+}
+
+/* CONTENT */
+.kontak-content {
+  flex: 1;
+  padding: 0 26px 25px;
+  background: #eef7ff;
+}
+
+/* PAGE HEADING */
+.kontak-page-heading {
+  min-height: 152px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.kontak-heading-text {
+  padding-left: 7px;
+}
+
+.kontak-breadcrumb {
+  font-size: 13px;
+  color: #10265f;
+  margin-bottom: 6px;
+}
+
+.kontak-breadcrumb span {
+  margin: 0 8px;
+}
+
+.kontak-heading-text h1 {
+  font-size: clamp(30px, 3.3vw, 45px);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #10265f;
+}
+
+.kontak-heading-text h1 span {
+  color: #0065a9;
+}
+
+.kontak-heading-text p {
+  margin: 0;
+  color: #10265f;
+  font-size: 14px;
+}
+
+.kontak-banner {
+  width: 100%;
+  height: 138px;
+  overflow: hidden;
+}
+
+.kontak-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* MAIN GRID */
+.kontak-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 19px;
+  align-items: stretch;
+}
+
+.kontak-card {
+  background: white;
+  border: 1px solid #e0edff;
+  border-radius: 9px;
+  padding: 14px;
+}
+
+/* SECTION TITLE */
+.kontak-section-title {
+  color: #10265f;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  border-left: 3px solid #006bb4;
+  padding-left: 9px;
+  margin: 2px 0 12px;
+}
+
+/* FORM */
+.kontak-form-card {
+  padding: 16px 15px;
+}
+
+.kontak-form-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.kontak-form-row {
+  display: grid;
+  grid-template-columns: 28px 115px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+}
+
+.kontak-field-icon {
+  color: #006bb4;
+  font-size: 27px;
+  line-height: 1;
+  text-align: center;
+}
+
+.kontak-form-row label,
+.kontak-maps-label label {
+  font-size: 11px;
+  color: #10265f;
+  font-weight: 400;
+}
+
+.kontak-form-row input,
+.kontak-input-wrap textarea,
+.kontak-maps-form > textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e1efff;
+  border-radius: 7px;
+  background: #eff7ff;
+  padding: 11px 12px;
+  color: #10265f;
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+  transition: .2s;
+}
+
+.kontak-form-row input {
+  height: 44px;
+}
+
+.kontak-form-row input:focus,
+.kontak-input-wrap textarea:focus,
+.kontak-maps-form > textarea:focus {
+  border-color: #006bb4;
+  box-shadow: 0 0 0 2px rgba(0, 107, 180, .08);
+}
+
+.kontak-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.kontak-input-wrap textarea {
+  height: 94px;
+  resize: none;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.kontak-input-wrap small {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  color: #98a4b4;
+  font-size: 9px;
+}
+
+/* MAPS FORM */
+.kontak-maps-form {
+  margin-top: 2px;
+  padding-left: 32px;
+  position: relative;
+}
+
+.kontak-maps-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  margin-left: -32px;
+}
+
+.kontak-maps-form > textarea {
+  height: 91px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.kontak-maps-form > textarea::placeholder {
+  color: #9ba7b6;
+}
+
+.kontak-maps-counter {
+  text-align: right;
+  margin-top: -23px;
+  margin-right: 10px;
+  position: relative;
+  color: #98a4b4;
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.kontak-helper {
+  display: block;
+  margin-top: 13px;
+  color: #929ba8;
+  font-size: 9px;
+}
+
+/* BUTTONS */
+.kontak-form-actions {
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  gap: 15px;
+  margin-top: 23px;
+}
+
+.kontak-form-actions button {
+  height: 45px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-kontak-save {
+  border: 1px solid #0065a9;
+  background: #0065a9;
+  color: white;
+}
+
+.btn-kontak-save:hover {
+  background: #004d85;
+}
+
+.btn-kontak-save span,
+.btn-kontak-cancel span {
+  font-size: 21px;
+  vertical-align: -2px;
+  margin-right: 7px;
+}
+
+.btn-kontak-cancel {
+  border: 1px solid #e0edff;
+  background: white;
+  color: #10265f;
+}
+
+.btn-kontak-cancel:hover {
+  background: #eff7ff;
+}
+
+.kontak-success-message {
+  padding: 10px;
+  margin-top: 12px;
+  background: #e6f8ed;
+  color: #168447;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* RIGHT COLUMN */
+.kontak-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+/* PREVIEW */
+.kontak-preview-card {
+  padding: 13px;
+}
+
+.kontak-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kontak-preview-heading .kontak-section-title {
+  margin: 0;
+}
+
+.kontak-public-link {
+  flex-shrink: 0;
+  border: 1px solid #e0edff;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #10265f;
+  text-decoration: none;
+  font-size: 9px;
+}
+
+.kontak-public-link:hover {
+  background: #eff7ff;
+}
+
+.kontak-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.kontak-preview-item {
+  min-height: 75px;
+  background: #eff7ff;
+  border: 1px solid #e0edff;
+  border-radius: 7px;
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.kontak-preview-item[role="button"] {
+  cursor: pointer;
+}
+
+.kontak-preview-item[role="button"]:hover {
+  border-color: #006bb4;
+  background: #e6f2ff;
+}
+
+.kontak-preview-item .preview-icon {
+  flex-shrink: 0;
+  color: #006bb4;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.kontak-preview-item strong {
+  display: block;
+  font-size: 10px;
+  color: #10265f;
+  font-weight: 500;
+  margin: 2px 0 5px;
+}
+
+.kontak-preview-item p {
+  color: #10265f;
+  font-size: 9px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.alamat-preview {
+  grid-column: span 1;
+}
+
+/* MAP CARD */
+.kontak-map-card {
+  padding: 13px;
+}
+
+.kontak-map-card .kontak-section-title {
+  margin-bottom: 12px;
+}
+
+.kontak-map-container {
+  height: 208px;
+  background: #17243c;
+  overflow: hidden;
+  position: relative;
+}
+
+.kontak-map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.kontak-map-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background:
+    linear-gradient(rgba(12, 25, 46, .83), rgba(12, 25, 46, .83)),
+    url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900') center/cover;
+  color: white;
+}
+
+.kontak-map-placeholder span {
+  font-size: 40px;
+  color: #1684d1;
+}
+
+.kontak-map-placeholder strong {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.kontak-map-placeholder p {
+  max-width: 300px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: #d7e6ff;
+}
+
+/* NOTE */
+.kontak-note-card {
+  min-height: 130px;
+  background: #eff7ff;
+  border: 1px solid #e0edff;
+  border-radius: 9px;
+  padding: 17px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.kontak-note-icon {
+  color: #006bb4;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.kontak-note-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #10265f;
+  margin: 1px 0 6px;
+}
+
+.kontak-note-card p {
+  color: #10265f;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* FOOTER */
+.kontak-footer {
+  min-height: 72px;
+  background: #354fa9;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 27px;
+}
+
+.kontak-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.kontak-footer-brand strong {
+  display: block;
+  font-size: 13px;
+}
+
+.kontak-footer-brand small {
+  display: block;
+  font-size: 5.5px;
+}
+
+.kontak-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.kontak-footer-links a {
+  color: white;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.kontak-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.kontak-copyright {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .kontak-sidebar {
+    width: 215px;
+    min-width: 215px;
+  }
+
+  .kontak-content {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .kontak-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kontak-right-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kontak-preview-card {
+    grid-column: 1 / -1;
+  }
+
+  .kontak-footer-links {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .kontak-sidebar {
+    width: 70px;
+    min-width: 70px;
+  }
+
+  .kontak-brand {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .kontak-brand-text {
+    display: none;
+  }
+
+  .kontak-nav-link {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .kontak-nav-link > span:last-child {
+    display: none;
+  }
+
+  .kontak-page-heading {
+    grid-template-columns: 1fr;
+    padding: 18px 0;
+  }
+
+  .kontak-banner {
+    height: 125px;
+  }
+
+  .kontak-right-column {
+    display: flex;
+  }
+
+  .kontak-footer {
+    flex-wrap: wrap;
+  }
+
+  .kontak-footer-links {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .kontak-topbar {
+    padding: 0 10px;
+  }
+
+  .kontak-top-search {
+    width: 43%;
+  }
+
+  .kontak-admin-info {
+    gap: 6px;
+  }
+
+  .kontak-admin-info img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .kontak-admin-name strong {
+    font-size: 10px;
+  }
+
+  .kontak-profile-arrow {
+    margin-left: 3px;
+  }
+
+  .kontak-content {
+    padding: 0 10px 15px;
+  }
+
+  .kontak-heading-text h1 {
+    font-size: 32px;
+  }
+
+  .kontak-heading-text p {
+    font-size: 11px;
+  }
+
+  .kontak-form-row {
+    grid-template-columns: 25px 1fr;
+    gap: 7px;
+  }
+
+  .kontak-form-row input,
+  .kontak-input-wrap {
+    grid-column: 2;
+  }
+
+  .kontak-form-row label {
+    grid-column: 2;
+  }
+
+  .kontak-form-row .kontak-field-icon {
+    grid-row: 1 / span 2;
+  }
+
+  .kontak-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kontak-preview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .kontak-form-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .kontak-map-container {
+    height: 190px;
+  }
+
+  .kontak-footer-links {
+    gap: 10px;
+  }
+
+  .kontak-copyright {
+    white-space: normal;
+  }
+}

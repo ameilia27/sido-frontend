@@ -1,967 +1,636 @@
-/* =========================================================
-   KONTAK PAGE
-========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 .kontak-page {
   width: 100%;
-  background: #EFF8FF;
-  color: #0A1F5B;
+  overflow: hidden;
+  background: #eef8ff;
+  color: #10265f;
+  font-family: 'Poppins', sans-serif;
 }
 
-
-/* =========================================================
+/* ==============================
    HERO
-========================================================= */
+============================== */
 
 .kontak-hero {
   width: 100%;
-  min-height: 245px;
-
+  min-height: 225px;
   display: grid;
-  grid-template-columns: 43% 57%;
-
-  background: #EFF8FF;
+  grid-template-columns: 42.7% 57.3%;
+  background: #eef8ff;
 }
 
-
-/* LEFT HERO */
-
 .kontak-hero-left {
-  padding: 25px 35px 30px 60px;
-
+  padding: 25px 30px 25px max(6.5%, calc((100vw - 1320px) / 2));
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .kontak-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 8px;
-
-  margin-bottom: 10px;
-
-  color: #0A1F5B;
-
+  gap: 7px;
   font-size: 12px;
-  font-weight: 500;
+  color: #10265f;
+  margin-bottom: 10px;
 }
 
 .kontak-breadcrumb b {
-  font-weight: 400;
-}
-
-.kontak-hero-text {
-  margin-top: 0;
+  color: #0874a9;
 }
 
 .kontak-hero-text h1 {
-  margin: 0;
-
-  color: #0A1F5B;
-
-  font-size: clamp(52px, 5vw, 68px);
-
-  line-height: 0.95;
-
-  letter-spacing: -2px;
-
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.05;
   font-weight: 900;
+  margin: 0;
+  color: #10265f;
+  letter-spacing: -2px;
 }
 
 .kontak-hero-text h2 {
-  margin: 8px 0 0;
-
-  color: #00659D;
-
-  font-size: clamp(34px, 3.2vw, 46px);
-
-  line-height: 1;
-
-  letter-spacing: -1px;
-
-  font-weight: 900;
+  font-size: clamp(23px, 2.7vw, 37px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 3px 0 10px;
+  color: #0876a8;
 }
 
 .kontak-hero-text p {
-  margin-top: 12px;
-
-  color: #163B76;
-
-  font-size: 14px;
-
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  color: #263b60;
 }
-
-
-/* HERO IMAGE */
 
 .kontak-hero-image {
   width: 100%;
-  height: 245px;
-
+  height: 225px;
   overflow: hidden;
 }
 
 .kontak-hero-image img {
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: cover;
-
   object-position: center;
-
-  transition: transform 0.5s ease;
 }
 
-.kontak-hero-image:hover img {
-  transform: scale(1.04);
-}
-
-
-/* =========================================================
-   MAIN CONTACT
-========================================================= */
+/* ==============================
+   INFORMASI KONTAK
+============================== */
 
 .kontak-main {
   width: 100%;
-
-  padding: 20px 0 15px;
-
-  background: #EFF8FF;
+  padding: 20px 0 35px;
+  background: #eef8ff;
 }
 
 .kontak-main-container {
-  width: 100%;
+  width: 91%;
   max-width: 1310px;
-
-  margin: 0 auto;
-
-  padding: 0 20px;
-
-  display: grid;
-
-  grid-template-columns: 1.25fr 1fr;
-
-  gap: 28px;
-
-  align-items: start;
+  margin: auto;
 }
 
-
-/* =========================================================
-   INFORMASI KONTAK
-========================================================= */
-
-.informasi-kontak {
-  width: 100%;
+.kontak-section-heading {
+  margin-bottom: 13px;
 }
 
 .kontak-section-heading h2 {
-  margin: 0;
-
-  color: #0A1F5B;
-
-  font-size: 35px;
-
-  line-height: 1;
-
-  letter-spacing: -1px;
-
-  font-weight: 900;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #10265f;
+  margin: 0 0 2px;
 }
 
 .kontak-section-heading h2 span {
-  color: #00659D;
+  color: #0876a8;
 }
 
 .kontak-section-heading p {
-  margin-top: 5px;
-
-  color: #163B76;
-
   font-size: 11px;
-
-  line-height: 1.5;
+  color: #263b60;
+  margin: 0;
 }
 
-
-/* CONTACT CARDS */
+.kontak-loading {
+  font-size: 13px;
+  color: #0876a8;
+  margin: 10px 0;
+}
 
 .kontak-card-grid {
-  margin-top: 13px;
-
   display: grid;
-
-  grid-template-columns: repeat(3, 1fr);
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
 .kontak-info-card {
-  position: relative;
-
-  min-height: 122px;
-
+  min-width: 0;
+  min-height: 84px;
+  padding: 12px;
   display: flex;
-
   align-items: flex-start;
-
-  gap: 10px;
-
-  padding: 13px;
-
+  gap: 11px;
+  position: relative;
   background: #ffffff;
+  border: 1px solid #d8e7ef;
+  border-radius: 13px;
+  box-shadow: 0 2px 5px rgba(15, 45, 85, 0.025);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-  border: 1px solid #C8DDF2;
-
-  border-radius: 10px;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+.kontak-info-card.alamat {
+  min-height: 122px;
 }
 
 .kontak-info-card:hover {
-  transform: translateY(-4px);
-
-  box-shadow: 0 10px 25px rgba(10, 31, 91, 0.10);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(15, 45, 85, 0.09);
 }
-
-
-/* ICON */
 
 .kontak-info-icon {
   width: 39px;
   height: 39px;
-
-  flex-shrink: 0;
-
+  min-width: 39px;
   display: flex;
-
   align-items: center;
   justify-content: center;
-
-  background: #00659D;
-
-  color: #ffffff;
-
-  border-radius: 8px;
-
-  font-size: 21px;
-
-  font-weight: 400;
+  background: #086b9d;
+  color: white;
+  border-radius: 9px;
+  font-size: 25px;
+  line-height: 1;
 }
 
-
-/* CARD CONTENT */
-
 .kontak-info-content {
-  padding-right: 10px;
+  min-width: 0;
+  flex: 1;
+  padding-top: 4px;
+  padding-right: 12px;
 }
 
 .kontak-info-content h3 {
-  margin: 2px 0 7px;
-
-  color: #0A1F5B;
-
   font-size: 12px;
-
-  line-height: 1.2;
-
-  font-weight: 800;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #10265f;
 }
 
 .kontak-info-content p {
+  font-size: 10px;
+  line-height: 1.55;
   margin: 0;
-
-  color: #163B76;
-
-  font-size: 9px;
-
-  line-height: 1.5;
+  color: #354563;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
-
-
-/* ARROW */
 
 .kontak-card-arrow {
   position: absolute;
-
-  right: 11px;
-  top: 20px;
-
-  color: #0A1F5B;
-
-  font-size: 20px;
-
-  line-height: 1;
+  right: 13px;
+  top: 15px;
+  color: #10265f;
+  font-size: 23px;
+  font-weight: 600;
 }
 
-
-/* =========================================================
-   FORM KIRIM PESAN
-========================================================= */
-
-.kirim-pesan-card {
-  width: 100%;
-
-  min-height: 307px;
-
-  padding: 15px 17px 18px;
-
-  background: #ffffff;
-
-  border: 1px solid #C8DDF2;
-
-  border-radius: 11px;
-}
-
-.kirim-pesan-heading h2 {
-  margin: 0;
-
-  color: #0A1F5B;
-
-  font-size: 35px;
-
-  line-height: 1;
-
-  letter-spacing: -1px;
-
-  font-weight: 900;
-}
-
-.kirim-pesan-heading h2 span {
-  color: #00659D;
-}
-
-.kirim-pesan-heading p {
-  margin-top: 4px;
-
-  color: #163B76;
-
-  font-size: 10px;
-
-  line-height: 1.4;
-}
-
-
-/* FORM */
-
-.kontak-form {
-  width: 100%;
-
-  margin-top: 12px;
-}
-
-.form-row {
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 9px;
-}
-
-.form-group {
-  position: relative;
-
-  width: 100%;
-
-  height: 35px;
-
-  display: flex;
-
-  align-items: center;
-
-  background: #F2F5FA;
-
-  border: 1px solid #C8DDF2;
-
-  border-radius: 5px;
-
-  overflow: hidden;
-}
-
-.form-group.full {
-  margin-top: 8px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-
-  height: 100%;
-
-  padding: 0 10px 0 38px;
-
-  border: none;
-
-  outline: none;
-
-  background: transparent;
-
-  color: #0A1F5B;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  font-size: 10px;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #173A72;
-  opacity: 1;
-}
-
-
-/* FORM ICON */
-
-.form-icon {
-  position: absolute;
-
-  left: 12px;
-
-  top: 50%;
-
-  transform: translateY(-50%);
-
-  z-index: 2;
-
-  color: #0A1F5B;
-
-  font-size: 16px;
-
-  pointer-events: none;
-}
-
-
-/* TEXTAREA */
-
-.textarea-group {
-  height: 78px;
-
-  margin-top: 8px;
-
-  align-items: flex-start;
-}
-
-.form-group textarea {
-  resize: none;
-
-  padding-top: 11px;
-
-  padding-right: 10px;
-}
-
-.textarea-icon {
-  top: 13px;
-
-  transform: none;
-}
-
-
-/* SEND BUTTON */
-
-.kirim-button {
-  width: 100%;
-
-  height: 38px;
-
-  margin-top: 12px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 12px;
-
-  border: none;
-
-  border-radius: 20px;
-
-  background: #00659D;
-
-  color: #ffffff;
-
-  cursor: pointer;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
-}
-
-.kirim-button:hover {
-  background: #0A1F5B;
-
-  transform: translateY(-2px);
-}
-
-.send-icon {
-  font-size: 16px;
-}
-
-.send-arrow {
-  font-size: 17px;
-
-  margin-left: 3px;
-}
-
-
-/* =========================================================
-   LOKASI
-========================================================= */
+/* ==============================
+   LOKASI SEKRETARIAT
+============================== */
 
 .lokasi-section {
   width: 100%;
-
-  padding: 8px 0 13px;
-
-  background: #EFF8FF;
+  padding: 5px 0 12px;
+  background: #eef8ff;
 }
 
 .lokasi-container {
-  width: 100%;
+  width: 91%;
   max-width: 1310px;
-
-  margin: 0 auto;
-
-  padding: 0 20px;
-
+  margin: auto;
   display: grid;
-
-  grid-template-columns: 1.25fr 1fr;
-
-  gap: 28px;
-
+  grid-template-columns: 1fr 1fr;
   align-items: center;
+  gap: 35px;
 }
 
-
-/* LOKASI TEXT */
+.lokasi-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 .lokasi-heading h2 {
-  margin: 0;
-
-  color: #0A1F5B;
-
-  font-size: 33px;
-
-  line-height: 0.95;
-
-  letter-spacing: -1px;
-
-  font-weight: 900;
+  color: #10265f;
+  font-size: 31px;
+  line-height: 1.12;
+  font-weight: 800;
+  margin: 0 0 10px;
 }
 
 .lokasi-heading h2 span {
-  color: #00659D;
+  color: #0876a8;
 }
 
 .lokasi-heading p {
-  max-width: 320px;
-
-  margin-top: 12px;
-
-  color: #163B76;
-
-  font-size: 10px;
-
-  line-height: 1.5;
+  max-width: 340px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #354563;
+  margin: 0 0 8px;
 }
 
-
-/* LOCATION CARD */
-
 .lokasi-card {
-  width: 345px;
-
-  min-height: 64px;
-
-  margin-top: 9px;
-
+  width: 100%;
+  max-width: 345px;
+  min-height: 65px;
+  padding: 10px 13px;
   display: flex;
-
   align-items: center;
-
-  gap: 10px;
-
-  padding: 10px 14px;
-
+  gap: 12px;
   background: #ffffff;
-
-  border: 1px solid #C8DDF2;
-
-  transition: transform 0.25s ease;
+  border: 1px solid #d8e7ef;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: 0.25s ease;
 }
 
 .lokasi-card:hover {
-  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(15, 45, 85, 0.08);
+  transform: translateY(-2px);
 }
 
 .lokasi-icon {
-  width: 28px;
-  height: 28px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  color: #00659D;
-
-  font-size: 25px;
-
-  flex-shrink: 0;
+  color: #086b9d;
+  font-size: 27px;
 }
 
 .lokasi-info {
+  flex: 1;
   display: flex;
-
   flex-direction: column;
-
-  gap: 2px;
+  gap: 3px;
+  min-width: 0;
 }
 
 .lokasi-info strong {
-  color: #0A1F5B;
-
-  font-size: 10px;
+  color: #10265f;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .lokasi-info span {
-  color: #163B76;
-
-  font-size: 9px;
+  color: #354563;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: pre-line;
 }
 
 .lokasi-arrow {
-  margin-left: auto;
-
-  color: #0A1F5B;
-
-  font-size: 21px;
+  color: #10265f;
+  font-size: 22px;
 }
-
-
-/* MAP */
 
 .lokasi-map {
   width: 100%;
-
   height: 190px;
-
   overflow: hidden;
+  background: #d9e8f1;
+  position: relative;
 }
 
-.lokasi-map img {
+/* LINK GAMBAR PETA MENUJU GOOGLE MAPS */
+
+.lokasi-map-link {
+  display: block;
+  position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+}
 
+.lokasi-map iframe,
+.lokasi-map img,
+.lokasi-map-link img {
+  width: 100%;
+  height: 100%;
   display: block;
-
+  border: 0;
   object-fit: cover;
-
-  object-position: center;
-
-  transition: transform 0.5s ease;
 }
 
-.lokasi-map:hover img {
-  transform: scale(1.03);
+.lokasi-map-link img {
+  transition: transform 0.3s ease;
 }
 
+.lokasi-map-link:hover img {
+  transform: scale(1.04);
+}
 
-/* =========================================================
+.lokasi-map-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: rgba(5, 25, 55, 0.35);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  text-align: center;
+}
+
+.lokasi-map-link:hover .lokasi-map-overlay {
+  opacity: 1;
+}
+
+/* ==============================
    CTA
-========================================================= */
+============================== */
 
 .kontak-cta {
-  position: relative;
-
   width: 100%;
-
   min-height: 130px;
-
-  overflow: hidden;
-
-  background: #A8C7E1;
-}
-
-.kontak-cta-background {
-  position: absolute;
-
-  inset: 0;
-
-  background-image:
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
     linear-gradient(
-      rgba(145, 185, 218, 0.20),
-      rgba(145, 185, 218, 0.20)
+      90deg,
+      rgba(191, 221, 241, 0.83),
+      rgba(222, 239, 250, 0.94),
+      rgba(191, 221, 241, 0.83)
     ),
-    url('/images/kontak-bottom.jpg');
-
-  background-size: cover;
-
-  background-position: center;
-
-  opacity: 0.95;
+    url('/images/kontak-cta.jpg') center/cover no-repeat;
 }
 
 .kontak-cta-container {
-  position: relative;
-
-  z-index: 2;
-
-  width: 100%;
+  width: 91%;
   max-width: 1310px;
-
-  min-height: 130px;
-
-  margin: 0 auto;
-
-  padding: 20px;
-
+  margin: auto;
   display: grid;
-
-  grid-template-columns: 1.25fr 1fr;
-
-  gap: 28px;
-
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
+  gap: 35px;
+  padding: 20px 0;
 }
 
-
-/* CTA TITLE */
-
 .kontak-cta-title {
-  color: #0A1F5B;
-
-  font-size: clamp(29px, 3vw, 40px);
-
-  line-height: 0.98;
-
-  letter-spacing: -1px;
-
-  font-weight: 900;
-
+  color: #10265f;
+  font-size: clamp(23px, 2.5vw, 35px);
+  line-height: 1.2;
+  font-weight: 800;
   text-align: center;
 }
 
 .kontak-cta-title span {
-  color: #00659D;
+  color: #0876a8;
 }
-
-
-/* CTA RIGHT */
 
 .kontak-cta-right {
   display: flex;
-
   flex-direction: column;
-
   align-items: flex-start;
-
-  justify-content: center;
+  gap: 10px;
 }
 
 .kontak-cta-right p {
   max-width: 350px;
-
-  margin: 0 0 10px;
-
-  color: #0A1F5B;
-
   font-size: 10px;
-
-  line-height: 1.5;
+  line-height: 1.6;
+  color: #263b60;
+  margin: 0;
 }
 
 .kontak-cta-button {
-  min-width: 218px;
-
-  height: 38px;
-
-  padding: 0 20px;
-
+  min-height: 38px;
+  padding: 0 23px;
   display: inline-flex;
-
   align-items: center;
-
   justify-content: center;
-
   gap: 15px;
-
-  border-radius: 20px;
-
-  background: #00659D;
-
-  color: #ffffff;
-
-  font-size: 10px;
-
-  font-weight: 800;
-
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
+  background: #086b9d;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.25s ease;
 }
 
 .kontak-cta-button:hover {
-  background: #0A1F5B;
-
+  background: #10265f;
   transform: translateY(-2px);
 }
 
 .kontak-cta-button span {
-  font-size: 16px;
+  font-size: 17px;
 }
 
-
-/* =========================================================
+/* ==============================
    TABLET
-========================================================= */
+============================== */
 
-@media (max-width: 1000px) {
-
+@media (max-width: 900px) {
   .kontak-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: 42% 58%;
   }
 
   .kontak-hero-left {
-    padding: 30px 40px;
+    padding-left: 5%;
   }
-
-  .kontak-hero-image {
-    height: 320px;
-  }
-
-  .kontak-main-container,
-  .lokasi-container,
-  .kontak-cta-container {
-    grid-template-columns: 1fr;
-  }
-
-  .kirim-pesan-card {
-    margin-top: 20px;
-  }
-
-  .lokasi-map {
-    height: 280px;
-  }
-
-  .kontak-cta-container {
-    padding: 35px;
-  }
-
-  .kontak-cta-right {
-    align-items: center;
-  }
-
-  .kontak-cta-right p {
-    text-align: center;
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 700px) {
-
-  .kontak-hero-left {
-    padding: 25px 20px;
-  }
-
-  .kontak-hero-text h1 {
-    font-size: 50px;
-  }
-
-  .kontak-hero-text h2 {
-    font-size: 34px;
-  }
-
-  .kontak-hero-image {
-    height: 280px;
-  }
-
-  .kontak-main {
-    padding-top: 35px;
-  }
-
-  .kontak-main-container,
-  .lokasi-container {
-    padding: 0 20px;
-  }
-
-  .kontak-card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .kontak-info-card {
-    min-height: 105px;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .form-group.full {
-    margin-top: 8px;
-  }
-
-  .lokasi-card {
-    width: 100%;
-  }
-
-  .lokasi-map {
-    height: 240px;
-  }
-
-  .kontak-cta-container {
-    padding: 35px 20px;
-  }
-
-  .kontak-cta-title {
-    font-size: 30px;
-  }
-}
-
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 430px) {
 
   .kontak-hero-text h1 {
     font-size: 43px;
   }
 
   .kontak-hero-text h2 {
-    font-size: 29px;
+    font-size: 25px;
   }
 
-  .kontak-section-heading h2,
-  .kirim-pesan-heading h2 {
-    font-size: 30px;
+  .kontak-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lokasi-container {
+    gap: 20px;
+  }
+
+  .lokasi-map {
+    height: 180px;
+  }
+
+  .kontak-cta-container {
+    gap: 15px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .kontak-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kontak-hero-left {
+    min-height: 190px;
+    padding: 22px 6%;
+  }
+
+  .kontak-breadcrumb {
+    font-size: 11px;
+  }
+
+  .kontak-hero-text h1 {
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+
+  .kontak-hero-text h2 {
+    font-size: 24px;
+  }
+
+  .kontak-hero-text p {
+    font-size: 11px;
+  }
+
+  .kontak-hero-image {
+    height: 190px;
+  }
+
+  .kontak-main {
+    padding: 25px 0 25px;
+  }
+
+  .kontak-main-container,
+  .lokasi-container,
+  .kontak-cta-container {
+    width: 88%;
+  }
+
+  .kontak-section-heading h2 {
+    font-size: 25px;
+  }
+
+  .kontak-section-heading p {
+    font-size: 10px;
+  }
+
+  .kontak-card-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .kontak-info-card,
+  .kontak-info-card.alamat {
+    min-height: 75px;
+  }
+
+  .kontak-info-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .kontak-info-content h3 {
+    font-size: 12px;
+  }
+
+  .kontak-info-content p {
+    font-size: 10px;
+  }
+
+  .lokasi-section {
+    padding: 10px 0 25px;
+  }
+
+  .lokasi-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .lokasi-heading h2 {
-    font-size: 30px;
+    font-size: 27px;
+  }
+
+  .lokasi-heading p {
+    font-size: 10px;
+  }
+
+  .lokasi-card {
+    max-width: 100%;
+  }
+
+  .lokasi-map {
+    height: 210px;
+  }
+
+  .lokasi-map-overlay {
+    opacity: 1;
+    font-size: 12px;
+  }
+
+  .kontak-cta {
+    padding: 20px 0;
+  }
+
+  .kontak-cta-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 
   .kontak-cta-title {
     font-size: 26px;
+    text-align: center;
+  }
+
+  .kontak-cta-right {
+    align-items: center;
+    text-align: center;
+  }
+
+  .kontak-cta-right p {
+    font-size: 10px;
+  }
+
+  .kontak-cta-button {
+    font-size: 10px;
+  }
+}
+
+/* ==============================
+   MOBILE KECIL
+============================== */
+
+@media (max-width: 380px) {
+  .kontak-hero-text h1 {
+    font-size: 36px;
+  }
+
+  .kontak-hero-text h2 {
+    font-size: 20px;
+  }
+
+  .kontak-section-heading h2 {
+    font-size: 22px;
+  }
+
+  .kontak-cta-title {
+    font-size: 22px;
   }
 }

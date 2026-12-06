@@ -1,0 +1,508 @@
+
+/* =========================================================
+   PROFIL ANGGOTA PAGE
+========================================================= */
+
+.profil-anggota-page {
+  width: 100%;
+  background: #EFF8FF;
+  color: #0A1F5B;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.profil-anggota-content {
+  width: 100%;
+  min-height: 585px;
+
+  padding: 30px 30px 70px;
+
+  background: #EFF8FF;
+}
+
+.profil-anggota-container {
+  max-width: 1205px;
+  margin: auto;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.profil-anggota-page .anggota-breadcrumb a {
+  color: #0A1F5B;
+  text-decoration: none;
+}
+
+.profil-anggota-page .anggota-breadcrumb a:hover {
+  color: #005C99;
+}
+
+
+/* =========================================================
+   KEMBALI
+========================================================= */
+
+.profil-kembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 22px;
+
+  color: #0A1F5B;
+
+  font-size: 14px;
+  text-decoration: none;
+
+  transition: 0.2s ease;
+}
+
+.profil-kembali span {
+  color: #005C99;
+  font-size: 22px;
+}
+
+.profil-kembali:hover {
+  color: #005C99;
+}
+
+
+/* =========================================================
+   PROFILE CARD
+========================================================= */
+
+.profil-anggota-card {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+
+  gap: 40px;
+
+  padding: 26px;
+
+  background: #ffffff;
+
+  border: 1px solid #7DA8D9;
+  border-radius: 8px;
+}
+
+
+/* FOTO */
+
+.profil-anggota-photo {
+  width: 100%;
+  height: 388px;
+
+  overflow: hidden;
+
+  background: #D0E4FF;
+}
+
+.profil-anggota-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   PROFILE DETAIL
+========================================================= */
+
+.profil-anggota-detail {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #EFF8FF;
+}
+
+
+/* HEADING */
+
+.profil-anggota-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  padding: 16px 0 22px;
+
+  border-bottom: 1px solid #7DA8D9;
+}
+
+.profil-anggota-label {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: #0A1F5B;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.profil-anggota-heading h2 {
+  margin: 0;
+
+  color: #0A1F5B;
+
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+
+  font-weight: 900;
+}
+
+.profil-anggota-jabatan {
+  margin: 12px 0 0;
+
+  color: #005C99;
+
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.profil-anggota-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+
+  padding: 7px 12px;
+
+  border-radius: 4px;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.profil-anggota-badge.aktif {
+  background: #005C99;
+}
+
+.profil-anggota-badge.nonaktif {
+  background: #656A70;
+}
+
+
+/* =========================================================
+   MEMBERSHIP INFORMATION
+========================================================= */
+
+.profil-anggota-information {
+  padding: 24px 0;
+}
+
+.profil-anggota-information h3 {
+  margin: 0 0 26px;
+
+  color: #0A1F5B;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.profil-anggota-information-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 30px;
+  row-gap: 24px;
+}
+
+
+/* INFO ITEM */
+
+.profil-anggota-info {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.profil-anggota-icon {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 7px;
+
+  background: #E5F2FF;
+  color: #005C99;
+
+  font-size: 22px;
+}
+
+.profil-anggota-info div:last-child {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.profil-anggota-info span {
+  color: #0A1F5B;
+
+  font-size: 11px;
+}
+
+.profil-anggota-info strong {
+  color: #0A1F5B;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   DESKRIPSI ANGGOTA
+========================================================= */
+
+.profil-anggota-deskripsi {
+  margin-top: 20px;
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #D6E3F2;
+  border-radius: 8px;
+}
+
+.profil-anggota-deskripsi h3 {
+  margin: 0 0 12px;
+
+  color: #0A1F5B;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.profil-anggota-deskripsi p {
+  margin: 0;
+
+  color: #496581;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   SOSIAL MEDIA
+========================================================= */
+
+.profil-anggota-social {
+  margin-top: 20px;
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #D6E3F2;
+  border-radius: 8px;
+}
+
+.profil-anggota-social h3 {
+  margin: 0 0 12px;
+
+  color: #0A1F5B;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.profil-anggota-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #005C99;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: 0.2s ease;
+}
+
+.profil-anggota-social a:hover {
+  color: #0A1F5B;
+  text-decoration: underline;
+}
+
+.profil-anggota-social a span {
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   LOADING / ERROR
+========================================================= */
+
+.profil-anggota-message {
+  width: 100%;
+
+  padding: 40px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #7DA8D9;
+  border-radius: 8px;
+
+  color: #0A1F5B;
+
+  text-align: center;
+}
+
+.profil-anggota-message h3 {
+  margin: 0 0 12px;
+
+  color: #0A1F5B;
+}
+
+.profil-anggota-message p {
+  margin: 0 0 15px;
+
+  color: #496581;
+}
+
+.profil-anggota-message a {
+  color: #005C99;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.profil-anggota-message a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .profil-anggota-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 25px;
+
+    padding: 20px;
+  }
+
+  .profil-anggota-photo {
+    height: 340px;
+  }
+
+  .profil-anggota-heading {
+    flex-direction: column;
+  }
+
+  .profil-anggota-information-grid {
+    column-gap: 18px;
+  }
+
+  .profil-anggota-info {
+    gap: 10px;
+  }
+
+  .profil-anggota-info strong {
+    font-size: 14px;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .profil-anggota-content {
+    padding: 25px 20px 45px;
+  }
+
+  .profil-anggota-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    padding: 18px;
+  }
+
+  .profil-anggota-photo {
+    width: 100%;
+    max-width: 300px;
+    height: 350px;
+
+    margin: auto;
+  }
+
+  .profil-anggota-heading {
+    padding-top: 5px;
+  }
+
+  .profil-anggota-heading h2 {
+    font-size: 28px;
+  }
+
+  .profil-anggota-information {
+    padding-bottom: 5px;
+  }
+
+  .profil-anggota-information-grid {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .profil-anggota-deskripsi,
+  .profil-anggota-social {
+    padding: 16px;
+  }
+
+}
+
+
+@media (max-width: 400px) {
+
+  .profil-anggota-photo {
+    height: 300px;
+  }
+
+  .profil-anggota-heading h2 {
+    font-size: 24px;
+  }
+
+  .profil-anggota-jabatan {
+    font-size: 14px;
+  }
+
+}

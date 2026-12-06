@@ -1,11 +1,26 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+
+import { useState, useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom'
 import './App.css'
+import { getPublicAnggota, getKegiatan } from './api/api'
 
 import Anggota from './pages/Anggota'
 import Kegiatan from './pages/Kegiatan'
 import Tentang from './pages/tentang'
 import Kontak from './pages/kontak'
 import Login from './pages/login'
+
+// ========================================
+// IMPORT HALAMAN ADMIN
+// ========================================
+
+import Dashboard from './admin/Dashboard'
+import KelolaAnggota from './admin/KelolaAnggota'
+import KelolaKegiatan from './admin/KelolaKegiatan'
+import KelolaKontak from './admin/KelolaKontak'
+import Pengaturan from './admin/Pengaturan'
+import ProfilAnggota from './pages/ProfilAnggota'
+import DetailKegiatan from './pages/DetailKegiatan'
 
 
 // ========================================
@@ -23,7 +38,10 @@ function Navbar() {
         <Link to="/" className="brand">
 
           <div className="brand-logo">
-            A
+          <img
+            src="/images/logo.png"
+            alt="Logo SATUASA"
+          />
           </div>
 
           <div className="brand-text">
@@ -358,6 +376,7 @@ function AboutSection() {
     </section>
 
   )
+
 }
 
 
@@ -367,49 +386,75 @@ function AboutSection() {
 
 function LatestActivities() {
 
-  const activities = [
+  const [activities, setActivities] = useState([])
+  const [loading, setLoading] = useState(true)
 
-    {
-      image: '/images/kegiatan1.jpg',
-      date: '12',
-      month: 'Apr',
-      title: 'Workshop Kepemimpinan',
-      description:
-        'Meningkatkan jiwa kepemimpinan mahasiswa untuk menjadi agen perubahan.',
-      location: 'Aula Kampus'
-    },
+  useEffect(() => {
 
-    {
-      image: '/images/kegiatan2.jpg',
-      date: '08',
-      month: 'Mei',
-      title: 'Rapat Koordinasi',
-      description:
-        'Membahas program kerja dan evaluasi kegiatan organisasi.',
-      location: 'Ruang Rapat Kampus'
-    },
+    async function ambilKegiatan() {
 
-    {
-      image: '/images/kegiatan3.jpg',
-      date: '10',
-      month: 'Mei',
-      title: 'Seminar Nasional',
-      description:
-        'Menghadirkan narasumber inspiratif untuk membahas isu-isu aktual.',
-      location: 'Auditorium Kampus'
-    },
+      try {
 
-    {
-      image: '/images/kegiatan4.jpg',
-      date: '',
-      month: '',
-      title: 'Turnamen Futsal',
-      description:
-        'Ajang sportivitas dan mempererat solidaritas antar anggota.',
-      location: 'Lapangan Kampus'
+        setLoading(true)
+
+        const data = await getKegiatan()
+
+        // Mengambil kegiatan yang ditampilkan untuk publik
+        const kegiatanTerbaru = data
+          .filter(item => item.is_public !== false)
+          .sort((a, b) => {
+            return new Date(b.tanggal || 0) - new Date(a.tanggal || 0)
+          })
+          .slice(0, 4)
+
+        setActivities(kegiatanTerbaru)
+
+      } catch (error) {
+
+        console.error('Gagal mengambil kegiatan:', error)
+        setActivities([])
+
+      } finally {
+
+        setLoading(false)
+
+      }
+
     }
 
-  ]
+    ambilKegiatan()
+
+  }, [])
+
+
+  // Mengubah format tanggal menjadi tanggal dan bulan
+  function formatTanggal(tanggal) {
+
+    if (!tanggal) {
+      return {
+        date: '',
+        month: ''
+      }
+    }
+
+    const bagianTanggal = String(tanggal).slice(0, 10).split('-')
+
+    const date = bagianTanggal[2]
+
+    const namaBulan = [
+      'Jan', 'Feb', 'Mar', 'Apr',
+      'Mei', 'Jun', 'Jul', 'Agu',
+      'Sep', 'Okt', 'Nov', 'Des'
+    ]
+
+    const month = namaBulan[Number(bagianTanggal[1]) - 1] || ''
+
+    return {
+      date,
+      month
+    }
+
+  }
 
 
   return (
@@ -460,66 +505,90 @@ function LatestActivities() {
 
         <div className="activity-grid">
 
-          {activities.map((activity, index) => (
+          {loading ? (
 
-            <div
-              className="activity-card"
-              key={index}
-            >
+            <p>Memuat data kegiatan...</p>
+
+          ) : activities.length > 0 ? (
+
+            activities.map((activity, index) => {
+
+              const tanggal = formatTanggal(activity.tanggal)
+
+              return (
+
+                <div
+                  className="activity-card"
+                  key={activity.id || index}
+                >
 
 
-              {/* IMAGE */}
+                  {/* IMAGE */}
 
-              <div className="activity-image">
+                  <div className="activity-image">
 
-                <img
-                  src={activity.image}
-                  alt={activity.title}
-                />
+                    <img
+                      src={
+                        activity.foto ||
+                        '/images/kegiatan1.jpg'
+                      }
+                      alt={activity.nama || 'Kegiatan SATUASA'}
+                      onError={(e) => {
+                        e.currentTarget.src = '/images/kegiatan1.jpg'
+                      }}
+                    />
 
 
-                {activity.date && (
+                    {tanggal.date && (
 
-                  <div className="activity-date">
+                      <div className="activity-date">
 
-                    <strong>
-                      {activity.date}
-                    </strong>
+                        <strong>
+                          {tanggal.date}
+                        </strong>
 
-                    <span>
-                      {activity.month}
-                    </span>
+                        <span>
+                          {tanggal.month}
+                        </span>
+
+                      </div>
+
+                    )}
 
                   </div>
 
-                )}
 
-              </div>
+                  {/* CONTENT */}
 
+                  <div className="activity-content">
 
-              {/* CONTENT */}
-
-              <div className="activity-content">
-
-                <h3>
-                  {activity.title}
-                </h3>
+                    <h3>
+                      {activity.nama}
+                    </h3>
 
 
-                <p>
-                  {activity.description}
-                </p>
+                    <p>
+                      {activity.deskripsi}
+                    </p>
 
 
-                <small>
-                  ◉ {activity.location}
-                </small>
+                    <small>
+                      ◉ {activity.lokasi || '-'}
+                    </small>
 
-              </div>
+                  </div>
 
-            </div>
+                </div>
 
-          ))}
+              )
+
+            })
+
+          ) : (
+
+            <p>Belum ada kegiatan yang ditampilkan.</p>
+
+          )}
 
         </div>
 
@@ -528,6 +597,7 @@ function LatestActivities() {
     </section>
 
   )
+
 }
 
 
@@ -537,45 +607,66 @@ function LatestActivities() {
 
 function MembersSection() {
 
-  const members = [
+  const [members, setMembers] = useState([])
+  const [loading, setLoading] = useState(true)
 
-    {
-      image: '/images/anggota1.jpg',
-      name: 'Farel Ramadhan',
-      role: 'Ketua Umum'
-    },
+  useEffect(() => {
 
-    {
-      image: '/images/anggota2.jpg',
-      name: 'Nabila Putri',
-      role: 'Wakil Ketua'
-    },
+    async function ambilAnggota() {
 
-    {
-      image: '/images/anggota3.jpg',
-      name: 'Ricky Maulana',
-      role: 'Sekretaris'
-    },
+      try {
 
-    {
-      image: '/images/anggota4.jpg',
-      name: 'Salsabila Aini',
-      role: 'Bendahara'
-    },
+        setLoading(true)
 
-    {
-      image: '/images/anggota5.jpg',
-      name: 'Dimas Saputra',
-      role: 'Anggota'
-    },
+        const response = await getPublicAnggota()
 
-    {
-      image: '/images/anggota6.jpg',
-      name: 'Aulia Rahma',
-      role: 'Anggota'
+        // ========================================
+        // MEMBACA DATA DARI API
+        // ========================================
+
+        let data = []
+
+        if (Array.isArray(response)) {
+
+          data = response
+
+        } else if (Array.isArray(response?.anggota)) {
+
+          data = response.anggota
+
+        } else if (Array.isArray(response?.data)) {
+
+          data = response.data
+
+        } else if (Array.isArray(response?.data?.anggota)) {
+
+          data = response.data.anggota
+
+        }
+
+        // ========================================
+        // MENAMPILKAN 6 ANGGOTA PERTAMA
+        // TIDAK MENGGUNAKAN FILTER is_public
+        // ========================================
+
+        setMembers(data.slice(0, 6))
+
+      } catch (error) {
+
+        console.error('Gagal mengambil anggota:', error)
+        setMembers([])
+
+      } finally {
+
+        setLoading(false)
+
+      }
+
     }
 
-  ]
+    ambilAnggota()
+
+  }, [])
 
 
   return (
@@ -622,34 +713,58 @@ function MembersSection() {
 
         <div className="members-grid">
 
-          {members.map((member, index) => (
+          {loading ? (
 
-            <div
-              className="member-card"
-              key={index}
-            >
+            <p>Memuat data anggota...</p>
 
-              <img
-                src={member.image}
-                alt={member.name}
-              />
+          ) : members.length > 0 ? (
+
+            members.map((member, index) => (
+
+              <div
+                className="member-card"
+                key={member.id || index}
+              >
+
+                <Link to={`/anggota/${member.id}`}>
+
+                  <img
+                    src={
+                      member.foto_url ||
+                      member.foto ||
+                      '/images/default-avatar.png'
+                    }
+                    alt={member.nama_lengkap || member.nama || 'Anggota SATUASA'}
+                    onError={(e) => {
+                      e.currentTarget.src =
+                        '/images/default-avatar.png'
+                    }}
+                  />
+
+                </Link>
 
 
-              <div className="member-info">
+                <div className="member-info">
 
-                <strong>
-                  {member.name}
-                </strong>
+                  <strong>
+                    {member.nama_lengkap || member.nama}
+                  </strong>
 
-                <span>
-                  {member.role}
-                </span>
+                  <span>
+                    {member.jabatan || member.divisi || 'Anggota'}
+                  </span>
+
+                </div>
 
               </div>
 
-            </div>
+            ))
 
-          ))}
+          ) : (
+
+            <p>Belum ada anggota yang ditampilkan.</p>
+
+          )}
 
         </div>
 
@@ -675,6 +790,7 @@ function MembersSection() {
     </section>
 
   )
+
 }
 
 
@@ -700,6 +816,7 @@ function CTASection() {
     </section>
 
   )
+
 }
 
 
@@ -724,7 +841,10 @@ function Footer() {
         >
 
           <div className="footer-logo">
-            A
+            <img
+              src="/images/logo.png"
+              alt="Logo SATUASA"
+          />
           </div>
 
           <div>
@@ -778,6 +898,7 @@ function Footer() {
     </footer>
 
   )
+
 }
 
 
@@ -814,6 +935,178 @@ function Beranda() {
     </>
 
   )
+
+}
+
+
+// ========================================
+// APP CONTENT / ROUTER
+// ========================================
+
+function AppContent() {
+
+  const location = useLocation()
+
+  const [judul, setJudul] = useState('SATUASA')
+
+  useEffect(() => {
+
+    const halaman = {
+      '/': 'Beranda',
+      '/anggota': 'Anggota',
+      '/kegiatan': 'Kegiatan',
+      '/tentang': 'Tentang',
+      '/kontak': 'Kontak',
+      '/login': 'Login Admin',
+      '/admin': 'Dashboard Admin',
+      '/admin/anggota': 'Kelola Anggota',
+      '/admin/kegiatan': 'Kelola Kegiatan',
+      '/admin/kontak': 'Kelola Kontak',
+      '/admin/pengaturan': 'Pengaturan'
+    }
+
+    const namaHalaman = halaman[location.pathname] || 'SATUASA'
+
+    setJudul(namaHalaman)
+
+    document.title = `${namaHalaman} | SATUASA`
+
+  }, [location.pathname])
+
+
+  return (
+
+    <Routes>
+
+
+      {/* BERANDA */}
+
+      <Route
+        path="/"
+        element={<Beranda />}
+      />
+
+
+      {/* ANGGOTA */}
+
+      <Route
+        path="/anggota"
+        element={
+          <>
+            <Navbar />
+            <Anggota />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/anggota/:id"
+        element={<ProfilAnggota />}
+      />
+
+
+      {/* KEGIATAN */}
+
+      <Route
+        path="/kegiatan"
+        element={
+          <>
+            <Navbar />
+            <Kegiatan />
+            <Footer />
+          </>
+        }
+      />
+
+      <Route
+        path="/kegiatan/:id"
+        element={<DetailKegiatan />}
+      />
+
+
+      {/* TENTANG */}
+
+      <Route
+        path="/tentang"
+        element={
+          <>
+            <Navbar />
+            <Tentang />
+            <Footer />
+          </>
+        }
+      />
+
+
+      {/* KONTAK */}
+
+      <Route
+        path="/kontak"
+        element={
+          <>
+            <Navbar />
+            <Kontak />
+            <Footer />
+          </>
+        }
+      />
+
+
+      {/* LOGIN */}
+
+      <Route
+        path="/login"
+        element={<Login />}
+      />
+
+      {/* ======================================== */}
+      {/* HALAMAN ADMIN */}
+      {/* ======================================== */}
+
+      {/* DASHBOARD ADMIN */}
+
+      <Route
+        path="/admin"
+        element={<Dashboard />}
+      />
+
+
+      {/* KELOLA ANGGOTA */}
+
+      <Route
+        path="/admin/anggota"
+        element={<KelolaAnggota />}
+      />
+
+
+      {/* KELOLA KEGIATAN */}
+
+      <Route
+        path="/admin/kegiatan"
+        element={<KelolaKegiatan />}
+      />
+
+
+      {/* KELOLA KONTAK */}
+
+      <Route
+        path="/admin/kontak"
+        element={<KelolaKontak />}
+      />
+
+
+      {/* PENGATURAN */}
+
+      <Route
+        path="/admin/pengaturan"
+        element={<Pengaturan />}
+      />
+
+    </Routes>
+
+  )
+
 }
 
 
@@ -827,85 +1120,12 @@ function App() {
 
     <BrowserRouter>
 
-      <Routes>
-
-
-        {/* BERANDA */}
-
-        <Route
-          path="/"
-          element={<Beranda />}
-        />
-
-
-        {/* ANGGOTA */}
-
-        <Route
-          path="/anggota"
-          element={
-            <>
-              <Navbar />
-              <Anggota />
-              <Footer />
-            </>
-          }
-        />
-
-
-        {/* KEGIATAN */}
-
-        <Route
-          path="/kegiatan"
-          element={
-            <>
-              <Navbar />
-              <Kegiatan />
-              <Footer />
-            </>
-          }
-        />
-
-
-        {/* TENTANG */}
-
-        <Route
-          path="/tentang"
-          element={
-            <>
-              <Navbar />
-              <Tentang />
-              <Footer />
-            </>
-          }
-        />
-
-
-        {/* KONTAK */}
-
-        <Route
-          path="/kontak"
-          element={
-            <>
-              <Navbar />
-              <Kontak />
-              <Footer />
-            </>
-          }
-        />
-
-
-        {/* LOGIN */}
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
-      </Routes>
+      <AppContent />
 
     </BrowserRouter>
 
   )
+
 }
 
 

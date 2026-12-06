@@ -1,61 +1,167 @@
+
+import { useEffect, useState } from 'react'
+import { getKontak } from '../api/api'
 import './kontak.css'
 
 function Kontak() {
+  const [kontakData, setKontakData] = useState({
+    alamat: '',
+    email: '',
+    whatsapp: '',
+    instagram: '',
+    tiktok: '',
+    youtube: '',
+    maps: ''
+  })
+
+  const [loadingKontak, setLoadingKontak] = useState(true)
+
+  // ========================================
+  // MENGAMBIL DATA KONTAK DARI BACKEND
+  // ========================================
+
+  useEffect(() => {
+    const ambilKontak = async () => {
+      try {
+        const data = await getKontak()
+
+        setKontakData({
+          alamat: data.alamat || '',
+          email: data.email || '',
+          whatsapp: data.whatsapp || '',
+          instagram: data.instagram || '',
+          tiktok: data.tiktok || '',
+          youtube: data.youtube || '',
+          maps: data.maps || ''
+        })
+      } catch (error) {
+        console.error('Gagal mengambil kontak publik:', error)
+      } finally {
+        setLoadingKontak(false)
+      }
+    }
+
+    ambilKontak()
+  }, [])
+
+  // ========================================
+  // LINK WHATSAPP
+  // ========================================
+
+  let nomorWhatsapp = (kontakData.whatsapp || '').replace(/\D/g, '')
+
+  if (nomorWhatsapp.startsWith('0')) {
+    nomorWhatsapp = '62' + nomorWhatsapp.slice(1)
+  }
+
+  const linkWhatsapp = nomorWhatsapp
+    ? `https://wa.me/${nomorWhatsapp}`
+    : ''
+
+  // ========================================
+  // GOOGLE MAPS
+  // ========================================
+
+  const alamatMaps = (kontakData.maps || '').trim()
+
+  // Mengambil URL jika admin menyimpan kode iframe
+  const mapsEmbed = alamatMaps.includes('<iframe')
+    ? alamatMaps.match(/src=["']([^"']+)["']/i)?.[1] || ''
+    : alamatMaps
+
+  // Link untuk membuka Google Maps
+  const linkMaps =
+    mapsEmbed.startsWith('https://') ||
+    mapsEmbed.startsWith('http://')
+      ? mapsEmbed
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          kontakData.alamat || 'Kampus Utama Magelang'
+        )}`
+
+  // URL untuk menampilkan peta di halaman
+  // Gunakan URL iframe jika admin memasukkan URL embed yang benar.
+  // Jika bukan URL embed, gunakan alamat sekretariat.
+  const mapsIframe =
+    mapsEmbed.includes('/maps/embed') ||
+    mapsEmbed.includes('output=embed')
+      ? mapsEmbed
+      : `https://maps.google.com/maps?q=${encodeURIComponent(
+          kontakData.alamat || 'Kampus Utama Magelang'
+        )}&output=embed`
+
+  // ========================================
+  // MENGAMBIL USERNAME MEDIA SOSIAL
+  // ========================================
+
+  const ambilUsername = (url, fallback) => {
+    if (!url) return fallback
+
+    const bagian = url.split('/').filter(Boolean)
+    return bagian[bagian.length - 1] || fallback
+  }
+
+  // ========================================
+  // DATA KARTU KONTAK
+  // ========================================
+
   const kontakItems = [
     {
       icon: '⌖',
       title: 'Alamat Sekretariat',
-      text: (
-        <>
-          Kampus Utama
-          <br />
-          Jl. Pemuda No. 22
-          <br />
-          Magelang, Jawa Tengah
-          <br />
-          56123
-        </>
-      ),
-      className: 'alamat'
+      text: kontakData.alamat || 'Alamat belum tersedia',
+      link: linkMaps,
+      type: 'alamat'
     },
     {
       icon: '✉',
       title: 'Email Resmi',
-      text: 'satuasa.official@gmail.com',
-      className: ''
+      text: kontakData.email || 'Email belum tersedia',
+      link: kontakData.email
+        ? `mailto:${kontakData.email}`
+        : ''
     },
     {
-      icon: '⌕',
+      icon: '♧',
       title: 'Nomor Kontak',
-      text: '+62 812-3456-7890',
-      className: ''
+      text: kontakData.whatsapp || 'Nomor kontak belum tersedia',
+      link: linkWhatsapp
     },
     {
       icon: '◎',
       title: 'Instagram',
-      text: '@satuasa',
-      className: ''
+      text: ambilUsername(
+        kontakData.instagram,
+        'Instagram belum tersedia'
+      ),
+      link: kontakData.instagram
     },
     {
       icon: '♪',
       title: 'TikTok',
-      text: '@satuasa',
-      className: ''
+      text: ambilUsername(
+        kontakData.tiktok,
+        'TikTok belum tersedia'
+      ),
+      link: kontakData.tiktok
     },
     {
-      icon: '▶',
+      icon: '▷',
       title: 'YouTube',
-      text: 'SATUASA Official',
-      className: ''
+      text: ambilUsername(
+        kontakData.youtube,
+        'YouTube belum tersedia'
+      ),
+      link: kontakData.youtube
     }
   ]
 
   return (
     <main className="kontak-page">
 
-      {/* =====================================================
-          HERO KONTAK
-      ===================================================== */}
+      {/* ========================================
+          HERO
+      ======================================== */}
+
       <section className="kontak-hero">
 
         <div className="kontak-hero-left">
@@ -67,183 +173,103 @@ function Kontak() {
           </div>
 
           <div className="kontak-hero-text">
-            <h1>
-              PUNYA IDE?
-            </h1>
 
-            <h2>
-              MARI BERKOLABORASI.
-            </h2>
+            <h1>PUNYA IDE?</h1>
+
+            <h2>MARI BERKOLABORASI.</h2>
 
             <p>
               Setiap kolaborasi besar dimulai dari sebuah percakapan.
             </p>
+
           </div>
 
         </div>
 
         <div className="kontak-hero-image">
+
           <img
-            src="/images/kontak-banner.jpg"
+            src="/images/profil.jpg"
             alt="Kegiatan organisasi SATUASA"
           />
+
         </div>
 
       </section>
 
+      {/* ========================================
+          INFORMASI KONTAK
+      ======================================== */}
 
-      {/* =====================================================
-          INFORMASI KONTAK + FORM
-      ===================================================== */}
       <section className="kontak-main">
 
         <div className="kontak-main-container">
 
-          {/* =================================================
-              INFORMASI KONTAK
-          ================================================= */}
-          <div className="informasi-kontak">
+          <div className="kontak-section-heading">
 
-            <div className="kontak-section-heading">
-              <h2>
-                INFORMASI <span>KONTAK</span>
-              </h2>
+            <h2>
+              INFORMASI <span>KONTAK</span>
+            </h2>
 
-              <p>
-                Hubungi kami melalui berbagai kanal resmi berikut.
-              </p>
-            </div>
+            <p>
+              Hubungi kami melalui berbagai kanal resmi berikut.
+            </p>
 
+          </div>
 
-            <div className="kontak-card-grid">
+          {loadingKontak && (
+            <p className="kontak-loading">
+              Memuat informasi kontak...
+            </p>
+          )}
 
-              {kontakItems.map((item, index) => (
-                <div
-                  className={`kontak-info-card ${item.className}`}
-                  key={index}
-                >
+          <div className="kontak-card-grid">
 
+            {kontakItems.map((item, index) => {
+
+              const isiKartu = (
+                <>
                   <div className="kontak-info-icon">
                     {item.icon}
                   </div>
 
                   <div className="kontak-info-content">
 
-                    <h3>
-                      {item.title}
-                    </h3>
+                    <h3>{item.title}</h3>
 
-                    <p>
-                      {item.text}
-                    </p>
+                    <p>{item.text}</p>
 
                   </div>
 
                   <span className="kontak-card-arrow">
                     ›
                   </span>
+                </>
+              )
 
+              return item.link ? (
+                <a
+                  className={`kontak-info-card ${item.type || ''}`}
+                  key={index}
+                  href={item.link}
+                  target={
+                    item.link.startsWith('mailto:')
+                      ? undefined
+                      : '_blank'
+                  }
+                  rel="noreferrer"
+                >
+                  {isiKartu}
+                </a>
+              ) : (
+                <div
+                  className={`kontak-info-card ${item.type || ''}`}
+                  key={index}
+                >
+                  {isiKartu}
                 </div>
-              ))}
-
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              FORM KIRIM PESAN
-          ================================================= */}
-          <div className="kirim-pesan-card">
-
-            <div className="kirim-pesan-heading">
-
-              <h2>
-                KIRIM <span>PESAN</span>
-              </h2>
-
-              <p>
-                Sampaikan pertanyaan, saran, atau ide kolaborasi
-                melalui formulir berikut.
-              </p>
-
-            </div>
-
-
-            <form className="kontak-form">
-
-              <div className="form-row">
-
-                <div className="form-group">
-                  <div className="form-icon">
-                    ♙
-                  </div>
-
-                  <input
-                    type="text"
-                    placeholder="Nama Lengkap"
-                  />
-                </div>
-
-
-                <div className="form-group">
-                  <div className="form-icon">
-                    ✉
-                  </div>
-
-                  <input
-                    type="email"
-                    placeholder="Email"
-                  />
-                </div>
-
-              </div>
-
-
-              <div className="form-group full">
-                <div className="form-icon">
-                  ▤
-                </div>
-
-                <input
-                  type="text"
-                  placeholder="Subjek"
-                />
-              </div>
-
-
-              <div className="form-group textarea-group">
-
-                <div className="form-icon textarea-icon">
-                  □
-                </div>
-
-                <textarea
-                  placeholder="Tulis pesan Anda di sini..."
-                  rows="5"
-                ></textarea>
-
-              </div>
-
-
-              <button
-                type="submit"
-                className="kirim-button"
-              >
-                <span className="send-icon">
-                  ➤
-                </span>
-
-                <span>
-                  KIRIM PESAN
-                </span>
-
-                <span className="send-arrow">
-                  →
-                </span>
-              </button>
-
-            </form>
+              )
+            })}
 
           </div>
 
@@ -251,10 +277,10 @@ function Kontak() {
 
       </section>
 
+      {/* ========================================
+          LOKASI SEKRETARIAT
+      ======================================== */}
 
-      {/* =====================================================
-          LOKASI
-      ===================================================== */}
       <section className="lokasi-section">
 
         <div className="lokasi-container">
@@ -276,8 +302,14 @@ function Kontak() {
 
             </div>
 
+            {/* KARTU ALAMAT MENUJU GOOGLE MAPS */}
 
-            <div className="lokasi-card">
+            <a
+              href={linkMaps}
+              target="_blank"
+              rel="noreferrer"
+              className="lokasi-card"
+            >
 
               <div className="lokasi-icon">
                 ⌖
@@ -290,7 +322,7 @@ function Kontak() {
                 </strong>
 
                 <span>
-                  Jl. Pemuda No. 22 Magelang, Jawa Tengah 56123
+                  {kontakData.alamat || 'Alamat belum tersedia'}
                 </span>
 
               </div>
@@ -299,17 +331,32 @@ function Kontak() {
                 ›
               </span>
 
-            </div>
+            </a>
 
           </div>
 
+          {/* PETA GOOGLE MAPS LANGSUNG */}
 
           <div className="lokasi-map">
 
-            <img
-              src="/images/map.jpg"
-              alt="Lokasi Sekretariat SATUASA"
+            <iframe
+              src={mapsIframe}
+              title="Peta Lokasi Sekretariat SATUASA"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             />
+
+            {/* TOMBOL MEMBUKA GOOGLE MAPS */}
+
+            <a
+              href={linkMaps}
+              target="_blank"
+              rel="noreferrer"
+              className="lokasi-map-overlay"
+            >
+              📍 Buka di Google Maps ↗
+            </a>
 
           </div>
 
@@ -317,22 +364,23 @@ function Kontak() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* ========================================
           CTA
-      ===================================================== */}
-      <section className="kontak-cta">
+      ======================================== */}
 
-        <div className="kontak-cta-background"></div>
+      <section className="kontak-cta">
 
         <div className="kontak-cta-container">
 
           <div className="kontak-cta-title">
-            SATU PESAN BISA
-            <br />
-            MEMULAI <span>PERUBAHAN.</span>
-          </div>
 
+            SATU PESAN BISA
+
+            <br />
+
+            MEMULAI <span>PERUBAHAN.</span>
+
+          </div>
 
           <div className="kontak-cta-right">
 
@@ -342,13 +390,16 @@ function Kontak() {
             </p>
 
             <a
-              href="https://wa.me/6281234567890"
+              href={linkWhatsapp || '#'}
               className="kontak-cta-button"
-              target="_blank"
+              target={linkWhatsapp ? '_blank' : undefined}
               rel="noreferrer"
             >
+
               Hubungi Kami Sekarang
+
               <span>→</span>
+
             </a>
 
           </div>
