@@ -1,16 +1,72 @@
-# React + Vite
+SATUASA – Sistem Informasi Data Organisasi Mahasiswa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Deskripsi
 
-Currently, two official plugins are available:
+SATUASA (Sistem Informasi Data Organisasi Mahasiswa) merupakan aplikasi berbasis web yang dikembangkan untuk mendukung pengelolaan informasi organisasi mahasiswa secara terstruktur.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Repository ini berisi kode sumber bagian frontend dari aplikasi SATUASA.
 
-## React Compiler
+Teknologi yang Digunakan
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* React.js 19
+* React DOM 19
+* React Router DOM 7
+* Vite 8
+* JavaScript
+* ESLint
 
-## Expanding the ESLint configuration
+Persyaratan Sistem
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* Node.js
+* npm
+* Web browser
+* Visual Studio Code (opsional)
+
+Instalasi dan Menjalankan Aplikasi
+
+1. Clone repository:
+
+git clone https://github.com/ameilia27/sido-frontend.git
+
+2. Masuk ke direktori project:
+
+cd sido-frontend
+
+3. Instal seluruh dependensi:
+
+npm install
+
+4. Jalankan aplikasi dalam mode development:
+
+npm run dev
+
+5. Buka alamat localhost yang ditampilkan pada terminal melalui browser.
+
+Perintah yang Tersedia
+
+Perintah	Keterangan
+npm run dev	Menjalankan aplikasi frontend
+npm run build	Membuat hasil build aplikasi
+npm run lint	Memeriksa kualitas kode
+npm run preview	Menampilkan pratinjau hasil build
+
+Struktur Repository
+
+sido-frontend/
+├── public/
+├── src/
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+
+Integrasi Sistem
+
+Frontend SATUASA dikembangkan menggunakan React dan diintegrasikan dengan backend untuk mendukung proses pengelolaan data organisasi mahasiswa.
+
+Repository
+
+GitHub: https://github.com/ameilia27/sido-frontend
